@@ -6,9 +6,11 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -38,10 +40,15 @@ public class LeitorExcel {
 
         List<Filme> filmesExtraidos = new ArrayList<>();
 
+        GetObjectRequest request = GetObjectRequest.builder()
+                .bucket(this.caminho)
+                .key(nomeArquivo)
+                .build();
+
         try (
-                InputStream arquivo = new FileInputStream(nomeArquivo);
-                Workbook workbook = nomeArquivo.endsWith(".xlsx") ? new XSSFWorkbook(arquivo) : new HSSFWorkbook(arquivo);
-        ) {
+                ResponseInputStream<GetObjectResponse> s3Stream = s3Client.getObject(request);
+                Workbook workbook = criarWorkbook(nomeArquivo, s3Stream)
+            ) {
 
             Sheet sheet = workbook.getSheetAt(0);
             for (Row row : sheet) {
@@ -79,5 +86,12 @@ public class LeitorExcel {
         } catch (IOException e) {
             return filmesExtraidos;
         }
+    }
+
+    private Workbook criarWorkbook(String nomeArquivo, InputStream stream) throws IOException {
+        if (nomeArquivo.toLowerCase().endsWith(".xlsx")) {
+            return new XSSFWorkbook(stream);
+        }
+        return new HSSFWorkbook(stream);
     }
 }
