@@ -42,4 +42,27 @@ public class InseridorBd {
             }
         }
     }
+
+    public void inserirLogs(List<Log> registros) {
+        if (registros == null || registros.isEmpty()) {
+            return;
+        }
+
+        String sql = """
+                INSERT INTO historico_log (
+                    nivel, mensagem, origem, dataRegistro
+                ) VALUES (?, ?, ?, ?)
+                """;
+
+        for (Log registro : registros) {
+            
+            connection.update(
+                    sql,
+                    registro.getNivel(),
+                    registro.getMensagem(),
+                    registro.getOrigem(),
+                    registro.getDataRegistro()
+            );
+        }
+    }
 }
