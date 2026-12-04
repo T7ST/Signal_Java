@@ -1,6 +1,6 @@
-package com.signal;
+package com.signal.core;
 
-import com.signal.client.S3Provider;
+import com.signal.core.providers.S3Provider;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.Bucket;
 import software.amazon.awssdk.services.s3.model.ListObjectsRequest;

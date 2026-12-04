@@ -1,6 +1,7 @@
-package com.signal;
+package com.signal.core;
 
-import com.signal.client.S3Provider;
+import com.signal.model.Filme;
+import com.signal.core.providers.S3Provider;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;

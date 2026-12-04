@@ -1,6 +1,8 @@
-package com.signal;
+package com.signal.core;
 
-import com.signal.client.DBConnectionProvider;
+import com.signal.model.Filme;
+import com.signal.model.Log;
+import com.signal.core.providers.DBConnectionProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;

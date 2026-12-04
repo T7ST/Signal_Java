@@ -1,4 +1,4 @@
-package com.signal;
+package com.signal.model;
 
 public class Log {
 

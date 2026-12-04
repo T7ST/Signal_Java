@@ -1,4 +1,4 @@
-package com.signal.client;
+package com.signal.core.providers;
 
 import org.apache.commons.dbcp2.BasicDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;

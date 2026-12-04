@@ -1,4 +1,4 @@
-package com.signal.client;
+package com.signal.core.providers;
 
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
