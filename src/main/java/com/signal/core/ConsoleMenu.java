@@ -1,6 +1,7 @@
 package com.signal.core;
 
 import com.signal.model.Filme;
+import com.signal.modules.filmes.InseridorFilmes;
 import com.signal.modules.filmes.LeitorFilmes;
 import software.amazon.awssdk.services.s3.model.Bucket;
 import software.amazon.awssdk.services.s3.model.S3Object;
@@ -124,6 +125,18 @@ public class ConsoleMenu {
 
         this.filmesEmMemoria = new ArrayList<>(filmesLidos);
         System.out.println("Sucesso! " + filmesEmMemoria.size() + " filmes salvos em memória.");
+
+        System.out.print("Deseja salvar os filmes no banco de dados? (s/n): ");
+        String resposta = scanner.nextLine().trim().toLowerCase();
+
+        if (resposta.equals("s") || resposta.equals("sim")) {
+            System.out.println("\n>> Salvando filmes no banco de dados...");
+            InseridorFilmes inseridorFilmes = new InseridorFilmes();
+            inseridorFilmes.inserirFilmes(filmesEmMemoria);
+            System.out.println("Filmes enviados para o banco de dados!");
+        } else {
+            System.out.println("Inserção no banco cancelada. Dados mantidos apenas em memória.");
+        }
     }
 
     private int lerOpcao() {
