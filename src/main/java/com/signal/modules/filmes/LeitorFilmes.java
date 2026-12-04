@@ -44,21 +44,21 @@ public class LeitorFilmes extends LeitorExcel {
 
             Sheet sheet = workbook.getSheetAt(0);
             for (Row row : sheet) {
-                if (row == null || isRowEmpty(row)) {
+                if (row == null || row.getRowNum() == 0 || isRowEmpty(row)) {
                     continue;
                 }
 
-                String id = lerCelula(row, 1);
-                String categoria = lerCelula(row, 2);
-                String titulo = lerCelula(row, 3);
-                String diretor = lerCelula(row, 4);
-                String elenco = lerCelula(row, 5);
-                String pais = lerCelula(row, 6);
-                String dataLancamento = lerCelula(row, 7);
-                String nota = lerCelula(row, 8);
-                String duracao = lerCelula(row, 9);
-                String genero = lerCelula(row, 10);
-                String descricao = lerCelula(row, 11);
+                String id = lerCelula(row, 0);
+                String categoria = lerCelula(row, 1);
+                String titulo = lerCelula(row, 2);
+                String diretor = lerCelula(row, 3);
+                String elenco = lerCelula(row, 4);
+                String pais = lerCelula(row, 5);
+                String dataLancamento = lerCelula(row, 6);
+                String nota = lerCelula(row, 7);
+                String duracao = lerCelula(row, 8);
+                String genero = lerCelula(row, 9);
+                String descricao = lerCelula(row, 10);
 
                 Filme filme = new Filme(
                         id,
@@ -92,7 +92,7 @@ public class LeitorFilmes extends LeitorExcel {
     }
 
     private boolean isRowEmpty(Row row) {
-        for (int i = 0; i <= 11; i++) {
+        for (int i = 0; i <= 10; i++) {
             if (!lerCelula(row, i).isEmpty()) {
                 return false;
             }
