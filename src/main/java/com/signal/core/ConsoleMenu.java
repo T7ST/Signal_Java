@@ -9,12 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class InteratorMenu {
+public class ConsoleMenu {
     private final Scanner scanner;
     private final ConectorBucket conectorBucket;
     private List<Filme> filmesEmMemoria = new ArrayList<>();
 
-    public InteratorMenu(Scanner scanner, ConectorBucket conectorBucket) {
+    public ConsoleMenu(Scanner scanner, ConectorBucket conectorBucket) {
         this.scanner = scanner;
         this.conectorBucket = conectorBucket;
     }

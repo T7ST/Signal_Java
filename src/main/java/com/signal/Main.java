@@ -1,7 +1,7 @@
 package com.signal;
 
 import com.signal.core.ConectorBucket;
-import com.signal.core.InteratorMenu;
+import com.signal.core.ConsoleMenu;
 
 import java.util.Scanner;
 
@@ -12,7 +12,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         ConectorBucket conectorBucket = new ConectorBucket();
 
-        InteratorMenu menu = new InteratorMenu(scanner, conectorBucket);
+        ConsoleMenu menu = new ConsoleMenu(scanner, conectorBucket);
         menu.iniciar();
 
         scanner.close();
