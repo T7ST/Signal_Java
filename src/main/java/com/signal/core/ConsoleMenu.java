@@ -1,11 +1,14 @@
 package com.signal.core;
 
 import com.signal.model.Filme;
+import com.signal.model.Log;
 import com.signal.modules.filmes.InseridorFilmes;
 import com.signal.modules.filmes.LeitorFilmes;
+import com.signal.modules.logs.InseridorLogs;
 import software.amazon.awssdk.services.s3.model.Bucket;
 import software.amazon.awssdk.services.s3.model.S3Object;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -13,11 +16,13 @@ import java.util.Scanner;
 public class ConsoleMenu {
     private final Scanner scanner;
     private final ConectorBucket conectorBucket;
+    private final InseridorLogs inseridorLogs;
     private List<Filme> filmesEmMemoria = new ArrayList<>();
 
     public ConsoleMenu(Scanner scanner, ConectorBucket conectorBucket) {
         this.scanner = scanner;
         this.conectorBucket = conectorBucket;
+        this.inseridorLogs = new InseridorLogs();
     }
 
     public void iniciar() {
@@ -64,6 +69,12 @@ public class ConsoleMenu {
 
         if (buckets.isEmpty()) {
             System.out.println("Nenhum bucket encontrado.");
+            inseridorLogs.inserirLog(new Log(
+                    "WARN",
+                    "Nenhum bucket encontrado na conta S3.",
+                    "ConsoleMenu.exibirBuckets",
+                    LocalDateTime.now().toString()
+            ));
             return;
         }
 
@@ -71,6 +82,13 @@ public class ConsoleMenu {
         for (Bucket bucket : buckets) {
             System.out.println(" - " + bucket.name());
         }
+
+        inseridorLogs.inserirLog(new Log(
+                "INFO",
+                "Listados " + buckets.size() + " buckets do S3.",
+                "ConsoleMenu.exibirBuckets",
+                LocalDateTime.now().toString()
+        ));
     }
 
     private void exibirObjetos() {
@@ -87,6 +105,12 @@ public class ConsoleMenu {
 
         if (objetos.isEmpty()) {
             System.out.println("Nenhum objeto encontrado (ou bucket inexistente).");
+            inseridorLogs.inserirLog(new Log(
+                    "WARN",
+                    "Nenhum objeto encontrado no bucket '" + bucketName + "'.",
+                    "ConsoleMenu.exibirObjetos",
+                    LocalDateTime.now().toString()
+            ));
             return;
         }
 
@@ -94,6 +118,13 @@ public class ConsoleMenu {
         for (S3Object obj : objetos) {
             System.out.println(" - " + obj.key() + " (" + obj.size() + " bytes)");
         }
+
+        inseridorLogs.inserirLog(new Log(
+                "INFO",
+                "Listados " + objetos.size() + " objetos no bucket '" + bucketName + "'.",
+                "ConsoleMenu.exibirObjetos",
+                LocalDateTime.now().toString()
+        ));
     }
 
     private void lerArquivoExcel() {
@@ -120,11 +151,23 @@ public class ConsoleMenu {
 
         if (filmesLidos == null || filmesLidos.isEmpty()) {
             System.out.println("Nenhum filme carregado na memória.");
+            inseridorLogs.inserirLog(new Log(
+                    "WARN",
+                    "Nenhum filme carregado a partir de '" + nomeArquivo + "' no bucket '" + bucketName + "'.",
+                    "ConsoleMenu.lerArquivoExcel",
+                    LocalDateTime.now().toString()
+            ));
             return;
         }
 
         this.filmesEmMemoria = new ArrayList<>(filmesLidos);
         System.out.println("Sucesso! " + filmesEmMemoria.size() + " filmes salvos em memória.");
+        inseridorLogs.inserirLog(new Log(
+                "INFO",
+                filmesEmMemoria.size() + " filmes carregados em memória do arquivo '" + nomeArquivo + "'.",
+                "ConsoleMenu.lerArquivoExcel",
+                LocalDateTime.now().toString()
+        ));
 
         System.out.print("Deseja salvar os filmes no banco de dados? (s/n): ");
         String resposta = scanner.nextLine().trim().toLowerCase();
@@ -134,8 +177,20 @@ public class ConsoleMenu {
             InseridorFilmes inseridorFilmes = new InseridorFilmes();
             inseridorFilmes.inserirFilmes(filmesEmMemoria);
             System.out.println("Filmes enviados para o banco de dados!");
+            inseridorLogs.inserirLog(new Log(
+                    "INFO",
+                    "Filmes do arquivo '" + nomeArquivo + "' enviados para o banco de dados.",
+                    "ConsoleMenu.lerArquivoExcel",
+                    LocalDateTime.now().toString()
+            ));
         } else {
             System.out.println("Inserção no banco cancelada. Dados mantidos apenas em memória.");
+            inseridorLogs.inserirLog(new Log(
+                    "INFO",
+                    "Inserção no banco cancelada para o arquivo '" + nomeArquivo + "'.",
+                    "ConsoleMenu.lerArquivoExcel",
+                    LocalDateTime.now().toString()
+            ));
         }
     }
 

@@ -18,6 +18,10 @@ public class InseridorBd {
         return jdbcTemplate;
     }
 
+    protected void executarInsert(String sql, Object... params) {
+        jdbcTemplate.update(sql, params);
+    }
+
     protected void executarBatch(String sql, List<Object[]> batchArgs) {
         if (batchArgs == null || batchArgs.isEmpty()) {
             return;
