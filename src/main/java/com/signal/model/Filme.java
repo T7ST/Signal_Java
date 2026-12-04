@@ -2,7 +2,7 @@ package com.signal.model;
 
 public class Filme {
 
-    private String id;
+    private String codigo;
     private String categoria;
     private String titulo;
     private String diretor;
@@ -15,7 +15,7 @@ public class Filme {
     private String descricao;
 
     public Filme(
-        String id,
+        String codigo,
         String categoria,
         String titulo,
         String diretor,
@@ -27,7 +27,7 @@ public class Filme {
         String genero,
         String descricao
     ) {
-        this.id = id;
+        this.codigo = codigo;
         this.categoria = categoria;
         this.titulo = titulo;
         this.diretor = diretor;
@@ -40,98 +40,54 @@ public class Filme {
         this.descricao = descricao;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public String getCodigo() {
+        return codigo;
     }
 
     public String getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
     public String getTitulo() {
         return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
     }
 
     public String getDiretor() {
         return diretor;
     }
 
-    public void setDiretor(String diretor) {
-        this.diretor = diretor;
-    }
-
     public String getElenco() {
         return elenco;
-    }
-
-    public void setElenco(String elenco) {
-        this.elenco = elenco;
     }
 
     public String getPais() {
         return pais;
     }
 
-    public void setPais(String pais) {
-        this.pais = pais;
-    }
-
     public String getDataLancamento() {
         return dataLancamento;
-    }
-
-    public void setDataLancamento(String dataLancamento) {
-        this.dataLancamento = dataLancamento;
     }
 
     public String getNota() {
         return nota;
     }
 
-    public void setNota(String nota) {
-        this.nota = nota;
-    }
-
     public String getDuracao() {
         return duracao;
-    }
-
-    public void setDuracao(String duracao) {
-        this.duracao = duracao;
     }
 
     public String getGenero() {
         return genero;
     }
 
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
     public String getDescricao() {
         return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
     }
 
     @Override
     public String toString() {
         return "Filme{" +
-                "id='" + id + '\'' +
+                "codigo='" + codigo + '\'' +
                 ", categoria='" + categoria + '\'' +
                 ", titulo='" + titulo + '\'' +
                 ", diretor='" + diretor + '\'' +

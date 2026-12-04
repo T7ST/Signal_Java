@@ -10,8 +10,8 @@ public class InseridorFilmes extends InseridorBd {
 
     private static final String SQL_INSERT_FILME = """
             INSERT INTO dados_tratados (
-                id, categoria, titulo, diretor, elenco, pais,
-                data_lancamento, nota, duracao, genero, descricao
+                codigo, categoria, titulo, diretor, elenco, pais,
+                dataLancamento, nota, duracao, genero, descricao
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
@@ -25,7 +25,7 @@ public class InseridorFilmes extends InseridorBd {
         for (Filme registro : registros) {
             if (registro != null && "Movie".equals(registro.getCategoria())) {
                 parametros.add(new Object[]{
-                        registro.getId(),
+                        registro.getCodigo(),
                         registro.getCategoria(),
                         registro.getTitulo(),
                         registro.getDiretor(),

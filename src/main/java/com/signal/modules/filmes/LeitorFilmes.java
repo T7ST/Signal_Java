@@ -43,6 +43,9 @@ public class LeitorFilmes extends LeitorExcel {
         ) {
 
             Sheet sheet = workbook.getSheetAt(0);
+            System.out.println("Total de abas: " + workbook.getNumberOfSheets()
+                    + " | Nome aba 0: " + sheet.getSheetName()
+                    + " | Ultima linha (getLastRowNum): " + sheet.getLastRowNum());
             for (Row row : sheet) {
                 if (row == null || row.getRowNum() == 0 || isRowEmpty(row)) {
                     continue;
@@ -76,6 +79,8 @@ public class LeitorFilmes extends LeitorExcel {
 
                 filmesExtraidos.add(filme);
             }
+
+            System.out.println(filmesExtraidos);
 
             return filmesExtraidos;
         } catch (IOException e) {
