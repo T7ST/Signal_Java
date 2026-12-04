@@ -1,14 +1,18 @@
 package com.signal.core;
 
+import com.signal.model.Filme;
+import com.signal.modules.filmes.LeitorFilmes;
 import software.amazon.awssdk.services.s3.model.Bucket;
 import software.amazon.awssdk.services.s3.model.S3Object;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class InteratorMenu {
     private final Scanner scanner;
     private final ConectorBucket conectorBucket;
+    private List<Filme> filmesEmMemoria = new ArrayList<>();
 
     public InteratorMenu(Scanner scanner, ConectorBucket conectorBucket) {
         this.scanner = scanner;
@@ -39,12 +43,14 @@ public class InteratorMenu {
             System.out.println("\n=== O QUE VOCÊ DESEJA FAZER NO BUCKET S3? ===");
             System.out.println("1 - Listar Buckets");
             System.out.println("2 - Listar Objetos de um Bucket");
+            System.out.println("3 - Ler arquivo Excel");
             System.out.println("0 - Voltar ao menu principal");
             optionFunction = lerOpcao();
 
             switch (optionFunction) {
                 case 1 -> exibirBuckets();
                 case 2 -> exibirObjetos();
+                case 3 -> lerArquivoExcel();
                 case 0 -> System.out.println("Voltando ao menu principal...");
                 default -> System.out.println("Opção inválida! Tente novamente.");
             }
@@ -87,6 +93,37 @@ public class InteratorMenu {
         for (S3Object obj : objetos) {
             System.out.println(" - " + obj.key() + " (" + obj.size() + " bytes)");
         }
+    }
+
+    private void lerArquivoExcel() {
+        System.out.print("Digite o nome do Bucket: ");
+        String bucketName = scanner.nextLine().trim();
+
+        if (bucketName.isEmpty()) {
+            System.out.println("Erro: O nome do bucket não pode ser vazio.");
+            return;
+        }
+
+        System.out.print("Digite o caminho/chave do arquivo no bucket (ex: filmes.xlsx): ");
+        String nomeArquivo = scanner.nextLine().trim();
+
+        if (nomeArquivo.isEmpty()) {
+            System.out.println("Erro: O nome/chave do arquivo não pode ser vazio.");
+            return;
+        }
+
+        System.out.println("\n>> Lendo arquivo '" + nomeArquivo + "' do bucket '" + bucketName + "'...");
+
+        LeitorFilmes leitorFilmes = new LeitorFilmes(bucketName);
+        List<Filme> filmesLidos = leitorFilmes.extrairFilmes(nomeArquivo);
+
+        if (filmesLidos == null || filmesLidos.isEmpty()) {
+            System.out.println("Nenhum filme carregado na memória.");
+            return;
+        }
+
+        this.filmesEmMemoria = new ArrayList<>(filmesLidos);
+        System.out.println("Sucesso! " + filmesEmMemoria.size() + " filmes salvos em memória.");
     }
 
     private int lerOpcao() {
