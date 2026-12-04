@@ -2,6 +2,8 @@ package com.signal.modules.filmes;
 
 import com.signal.core.LeitorExcel;
 import com.signal.model.Filme;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -15,6 +17,8 @@ import java.util.List;
 
 public class LeitorFilmes extends LeitorExcel {
 
+    private final DataFormatter formatter = new DataFormatter();
+
     public LeitorFilmes(String caminho) {
         super(caminho);
     }
@@ -23,7 +27,6 @@ public class LeitorFilmes extends LeitorExcel {
 
         if (!super.isValidFormat(nomeArquivo)) {
             System.out.println("O arquivo deve ser xls ou xlsx");
-
             return null;
         }
 
@@ -41,18 +44,21 @@ public class LeitorFilmes extends LeitorExcel {
 
             Sheet sheet = workbook.getSheetAt(0);
             for (Row row : sheet) {
+                if (row == null || isRowEmpty(row)) {
+                    continue;
+                }
 
-                String id = row.getCell(0).getStringCellValue();
-                String categoria = row.getCell(1).getStringCellValue();
-                String titulo = row.getCell(2).getStringCellValue();
-                String diretor = row.getCell(3).getStringCellValue();
-                String elenco = row.getCell(4).getStringCellValue();
-                String pais = row.getCell(5).getStringCellValue();
-                String dataLancamento = row.getCell(6).getStringCellValue();
-                String nota = row.getCell(7).getStringCellValue();
-                String duracao = row.getCell(8).getStringCellValue();
-                String genero = row.getCell(9).getStringCellValue();
-                String descricao = row.getCell(10).getStringCellValue();
+                String id = lerCelula(row, 1);
+                String categoria = lerCelula(row, 2);
+                String titulo = lerCelula(row, 3);
+                String diretor = lerCelula(row, 4);
+                String elenco = lerCelula(row, 5);
+                String pais = lerCelula(row, 6);
+                String dataLancamento = lerCelula(row, 7);
+                String nota = lerCelula(row, 8);
+                String duracao = lerCelula(row, 9);
+                String genero = lerCelula(row, 10);
+                String descricao = lerCelula(row, 11);
 
                 Filme filme = new Filme(
                         id,
@@ -75,5 +81,22 @@ public class LeitorFilmes extends LeitorExcel {
         } catch (IOException e) {
             return filmesExtraidos;
         }
+    }
+
+    private String lerCelula(Row row, int indice) {
+        Cell cell = row.getCell(indice, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL);
+        if (cell == null) {
+            return "";
+        }
+        return formatter.formatCellValue(cell).trim();
+    }
+
+    private boolean isRowEmpty(Row row) {
+        for (int i = 0; i <= 11; i++) {
+            if (!lerCelula(row, i).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }
