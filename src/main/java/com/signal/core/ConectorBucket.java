@@ -13,11 +13,9 @@ import java.util.List;
 public class ConectorBucket {
 
     private final S3Client s3Client;
-    private String bucketName;
 
-    public ConectorBucket(String bucketName) {
+    public ConectorBucket() {
         this.s3Client = new S3Provider().getS3Client();
-        this.bucketName = bucketName;
     }
 
     public List<Bucket> listarBuckets() {
@@ -32,7 +30,7 @@ public class ConectorBucket {
         return buckets;
     }
 
-    public List<S3Object> listarObjetos() {
+    public List<S3Object> listarObjetos(String bucketName) {
         List<S3Object> objetos = new ArrayList<>();
 
         try {
